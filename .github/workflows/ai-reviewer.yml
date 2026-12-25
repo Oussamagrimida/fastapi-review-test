@@ -1,8 +1,10 @@
-name: AI Code Review
+
+name: DiffGuard AI Code Review
 
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -11,15 +13,16 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Run AI Code Reviewer
-        uses: Oussamagrimida/AI-Code-reviewer-Github-Action@main
+      - name: Run DiffGuard AI Reviewer
+        uses: Oussamagrimida/AI-Code-reviewer-Github-Action@diffguard-phase2-phase3-integration
         with:
           nvidia-api-key: ${{ secrets.NVIDIA_API_KEY }}
-          diffguard-url: https://diffguard.oussamagrimida1970.workers.dev/
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+          enable-autofix: true
+          max-fix-attempts: '3'
+
+          diffguard-url: https://diffguard.oussamagrimida1970.workers.dev
           diffguard-token: ${{ secrets.DIFFGUARD_ACTION_TOKEN }}
-          enable-autofix: 'true'
-          max-fix-attempts: '2'
